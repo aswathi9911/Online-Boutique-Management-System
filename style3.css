@@ -1,0 +1,75 @@
+/* Reset some default styles */
+body, h1, h2, p, label, input, select, button {
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease; /* Added transition for smoother animations */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color:papayawhip;
+    color: #333;
+}
+
+form {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #007BFF;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+select {
+    height: 40px;
+}
+
+button {
+    background-color: #007BFF;
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Additional styling for the product dropdowns */
+select[name^="size"] {
+    width: auto;
+    margin-bottom: 0;
+}
+
+/* Additional styling for hidden input fields */
+input[type="hidden"] {
+    display: none;
+}

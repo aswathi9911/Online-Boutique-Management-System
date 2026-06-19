@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LIZA BOUTIQUE</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+      integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style1.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      .btn-block {
+    display: block;
+    width: 100%;
+}
+.btn-group-lg>.btn, .btn-lg {
+    padding: .5rem 1rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    border-radius: .3rem;
+}
+.btn-info {
+    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+    </style>
+  </head>
+  <body>
+    <section class="vh-100 d-flex align-items-center justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-6 text-black">
+            <div class="px-5 ms-xl-4">
+              <i
+                class="fas fa-crow fa-2x me-3 pt-5 mt-xl-4"
+                style="color: #709085"
+              ></i>
+              <!--<span class="h1 fw-bold mb-0">WELCOME</span> -->
+            </div>
+            <div
+              class="d-flex align-items-center h-custom-2 px-5 ms-xl-4 mt-5 pt-5 pt-xl-0 mt-xl-n5"
+            >
+              <form
+                id="registrationForm"
+                action="dbcon.php"
+                method="POST"
+                style="width: 23rem"
+              >
+                <h3 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px">
+                  REGISTER
+                </h3>
+
+                <div class="form-outline mb-4">
+                  <input
+                    type="text"
+                    id="form2Example28"
+                    name="username"
+                    required
+                    class="form-control form-control-lg"
+                    title="Only letters are allowed"
+                  />
+                  <label class="form-label" for="form2Example28">Name</label>
+                </div>
+                <div class="form-outline mb-4">
+                  <input
+                    type="email"
+                    id="form2Example18"
+                    name="email"
+                    required
+                    class="form-control form-control-lg"
+                    pattern="^[A-Za-z][A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$"
+                    title="Email address should start with a letter"
+                  />
+                  <label class="form-label" for="form2Example18">Email Address</label>
+                </div>
+                <div class="form-outline mb-4">
+                  <input
+                    type="password"
+                    id="form2Example28"
+                    name="password"
+                    required
+                    class="form-control form-control-lg"
+                    maxlength="8"
+                  />
+                  <label class="form-label" for="form2Example28">Password</label>
+                </div>
+                <div class="pt-1 mb-4">
+                  <button class="btn btn-info btn-lg btn-block" type="button" onclick="validateRegistration()">
+                    Register
+                  </button>
+                </div>
+                <p>
+                  Already have an account?
+                  <a href="loginnew.html" class="link-info">Login Here</a>
+                </p>
+              </form>
+            </div>
+          </div>
+          <div class="col-sm-6 px-0 d-none d-sm-block">
+            <img
+              src="./img/loginimg.png"
+              alt="Login image"
+              class="w-90 vh-90"
+              style="object-fit: cover; object-position: left"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function validateRegistration() {
+        var usernameInput = document.getElementById("form2Example28");
+        var emailInput = document.getElementById("form2Example18");
+        var passwordInput = document.getElementById("form2Example28");
+
+        // Get values from input fields
+        var username = usernameInput.value;
+        var email = emailInput.value;
+        var password = passwordInput.value;
+
+        // Check if any of the fields are empty
+        if (username.trim() === '' || email.trim() === '' || password.trim() === '') {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        // Check if the username contains only letters
+        if (!/^[A-Za-z]+$/.test(username)) {
+          alert("Name should only contain letters.");
+          return;
+        }
+
+        // Check if the email address starts with a letter
+        if (!/^[A-Za-z]/.test(email)) {
+          alert("Email address should start with a letter.");
+          return;
+        }
+
+        var validDomains = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol.com", "icloud.com", "protonmail.com", "live.com", "mail.com", "yandex.com", "zoho.com", "gmx.com", "apple.com", "inbox.com"]; // Add valid domains here
+
+        var domain = email.split("@")[1]; // Get the domain part of the email
+
+        if (validDomains.includes(domain)) {
+          document.getElementById("registrationForm").submit(); // Submit the form
+        } else {
+          alert("Invalid domain in the email address.");
+        }
+      }
+    </script>
+  </body>
+</html>
